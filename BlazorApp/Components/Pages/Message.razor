@@ -1,0 +1,55 @@
+@page "/messages"
+@rendermode InteractiveServer
+
+<PageTitle>Messages</PageTitle>
+
+<h1>Messages</h1>
+
+<p role="status">Message count: @currentCount</p>
+
+@* <MudPaper> *@
+@*     <MudList T="string"> *@
+@*         @foreach (var m in msgs) *@
+@*         { *@
+@*             <MudListItem>@m</MudListItem> *@
+@*         } *@
+@*     </MudList> *@
+@* </MudPaper> *@
+
+<ul>
+    @foreach (var m in msgs)
+    {
+        <li>@m</li>
+    }
+</ul>
+
+@* <MudTextField @bind-Value="currentMsg" T="string" Label="Type your message..."></MudTextField> *@
+
+
+<input type="text"
+       @bind="currentMsg"
+       placeholder="Enter your message..."
+       style="border: 2px solid black;
+              outline: none;
+              font-size: 1.2rem;
+              padding: 8px 12px;
+              height: 40px;
+              width: 300px;" />
+
+<MudButton Variant="Variant.Text" OnClick="@(() => AddMessage())">Send</MudButton>
+
+@code {
+    private string currentMsg = "";
+    private List<string> msgs = [];
+    private int currentCount;
+
+    void AddMessage()
+    {
+        if (currentMsg != "")
+        {
+            msgs.Add(currentMsg);
+            currentCount += 1;
+        }
+        currentMsg = "";
+    }
+}

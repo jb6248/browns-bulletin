@@ -1,0 +1,53 @@
+# Build results
+bin/
+obj/
+Debug/
+Release/
+x64/
+x86/
+[Aa]rtifacts/
+
+# mac
+.DS_Store
+
+# VS user-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio caches
+.vs/
+
+# ASP.NET / Blazor specific
+wwwroot/*.gz
+wwwroot/*.br
+wwwroot/dist/
+wwwroot/css/
+wwwroot/js/
+node_modules/
+
+# Blazor WASM publish output
+*/wwwroot/_framework/
+*/wwwroot/_content/
+
+# Logs
+*.log
+
+# NuGet
+*.nupkg
+*.snupkg
+*.nuspec
+packages/
+project.lock.json
+project.fragment.lock.json
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# Others
+*.dbmdl
+*.bak
+*.swp
+*.tmp
